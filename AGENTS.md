@@ -101,6 +101,14 @@ If SwiftData is configured to use CloudKit:
   * If the project requires secrets such as API keys, never include them in the repository.
   * If the project uses Localizable.xcstrings, prefer to add user-facing strings using symbol keys (e.g. helloWorld) in the string catalog with `extractionState` set to "manual", accessing them via generated symbols such as `Text(.helloWorld)`. Offer to translate new keys into all languages supported by the project.
 
+## Documentation
+
+- The repository must contain a `docs/` folder at its root, and that folder must be committed to the repository (never gitignored).
+- All project documentation is written in Markdown (`.md`) and lives in `docs/`. When creating a new document — design notes, audits, plans, guides, ADRs — put it in `docs/` rather than at the repository root or beside source files.
+- The only Markdown files that stay at the repository root are the ones tools expect to find there: `AGENTS.md`, `CLAUDE.md`, `README.md`, `LICENSE.md`, `CONTRIBUTING.md`, and similar convention-bound files.
+- Use descriptive filenames, consistent with the documents already in `docs/`.
+- When you move or rename a document, update any links that point to it.
+
 ## PR instructions
 
   * If installed, make sure SwiftLint returns no warnings or errors before committing.
